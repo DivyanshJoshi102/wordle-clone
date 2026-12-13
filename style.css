@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: black;
+}
+
+header {
+    color: antiquewhite;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 60px;
+    padding: 0 20px;
+}
+
+header h1 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    font-size: 0.7em;
+    color: antiquewhite;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-top: 40px;
+}
+
+/* Game grid */
+#wordle-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Each row */
+.row {
+    display: flex;
+    gap: 5px;
+}
+
+/* Individual letter boxes */
+.tile {
+    width: 55px;
+    height: 55px;
+
+    border: 2px solid #d3d6da;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Keyboard container */
+#keyboard {
+    margin-top: 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: 100%;
+    max-width: 500px;
+    padding: 0 5px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Keyboard rows */
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Individual keys */
+.key {
+    flex: 1;
+    height: 55px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #d3d6da;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* Special keys */
+.special-key {
+    flex: 1.5;
+    font-size: 11px;
+}
+
+.key:active {
+    background-color: #aeb2b7;
+}
