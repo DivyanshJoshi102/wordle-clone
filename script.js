@@ -27,7 +27,7 @@ const keyboard = document.getElementById("keyboard");
 const keyboardRows = [
     ["Q","W","E","R","T","Y","U","I","O","P"],
     ["A","S","D","F","G","H","J","K","L"],
-    ["ENTER","Z","X","C","V","B","N","M","BACKSPACE"]
+    ["Enter","Z","X","C","V","B","N","M","Backspace"]
 ];
 
 // Generate keyboard
@@ -43,12 +43,12 @@ keyboardRows.forEach(rowKeys => {
         button.textContent = key;
         button.classList.add("key");
 
-        if (key === "ENTER" || key === "BACKSPACE") {
+        if (key === "Enter" || key === "Backspace") {
             button.classList.add("special-key");
         }
 
         button.addEventListener("click", () => {
-            console.log("You clicked:", key);
+            keyPressed(key);
         });
 
         row.appendChild(button);
@@ -56,3 +56,33 @@ keyboardRows.forEach(rowKeys => {
 
     keyboard.appendChild(row);
 });
+
+let numberOfTilesFilled = 0;
+let numberOfRowsFilled = 0;
+
+document.addEventListener("keydown", function(keyboardPressedEvent) {
+    keyPressed(keyboardPressedEvent.key);
+});
+
+function keyPressed (key) {
+    if(/^[a-zA-Z]$/.test(key)) {
+
+        if(numberOfTilesFilled < 5) {
+            gameGrid.children[numberOfRowsFilled].children[numberOfTilesFilled].textContent = key.toUpperCase();
+            numberOfTilesFilled++;
+        }
+    }
+
+    else if(key === "Backspace"){
+        if(numberOfTilesFilled > 0){
+            numberOfTilesFilled--;
+            gameGrid.children[numberOfRowsFilled].children[numberOfTilesFilled].textContent = "";
+        }
+    }
+    else if(key === "Enter") {
+        if(numberOfTilesFilled == 5){
+            //heavy code check word + submission of word
+            
+        }
+    }
+}
