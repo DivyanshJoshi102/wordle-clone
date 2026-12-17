@@ -115,3 +115,12 @@ main {
 .key:active {
     background-color: #aeb2b7;
 }
+.wrong {
+    background-color : #d1434a;
+}
+.partially-right {
+    background-color: palegoldenrod;
+}
+.right {
+    background-color: lightgreen;
+}

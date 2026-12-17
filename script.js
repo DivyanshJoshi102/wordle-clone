@@ -1,4 +1,11 @@
 const gameGrid = document.getElementById("wordle-grid");
+let guessedWord = "";
+const wordOfTheDay = "APPLE";
+const hashSetOfWord = new Set();
+for(let i = 0; i < wordOfTheDay.length; i++){
+  hashSetOfWord.add(wordOfTheDay.charAt(i));
+}
+let isRowLocked = false;
 
 for (let i = 0; i < 6; i++) {
 
@@ -60,9 +67,12 @@ keyboardRows.forEach(rowKeys => {
 let numberOfTilesFilled = 0;
 let numberOfRowsFilled = 0;
 
-document.addEventListener("keydown", function(keyboardPressedEvent) {
-    keyPressed(keyboardPressedEvent.key);
-});
+  document.addEventListener("keydown", function(keyboardPressedEvent) {
+    if(isRowLocked) {
+       return;
+    }
+      keyPressed(keyboardPressedEvent.key);
+  });
 
 function keyPressed (key) {
     if(/^[a-zA-Z]$/.test(key)) {
@@ -70,6 +80,7 @@ function keyPressed (key) {
         if(numberOfTilesFilled < 5) {
             gameGrid.children[numberOfRowsFilled].children[numberOfTilesFilled].textContent = key.toUpperCase();
             numberOfTilesFilled++;
+            guessedWord += key.toUpperCase();
         }
     }
 
@@ -77,12 +88,38 @@ function keyPressed (key) {
         if(numberOfTilesFilled > 0){
             numberOfTilesFilled--;
             gameGrid.children[numberOfRowsFilled].children[numberOfTilesFilled].textContent = "";
+            guessedWord = guessedWord.substring(0, guessedWord.length -1);
         }
     }
     else if(key === "Enter") {
         if(numberOfTilesFilled == 5){
-            //heavy code check word + submission of word
-            
+
+              let counter = 1;
+              for(let i = 0; i < guessedWord.length; i++) {
+                const char =  guessedWord.charAt(i);
+
+                if(hashSetOfWord.has(char)){
+                  if(char === wordOfTheDay.charAt(i)){
+                    const tile = gameGrid.children[numberOfRowsFilled].children[i];
+                    tile.classList.add("right");
+                    counter++;
+                    if(counter == 5) {
+                      isRowLocked = true;
+                    }
+                  }
+                  else {
+                    const tile = gameGrid.children[numberOfRowsFilled].children[i];
+                    tile.classList.add("partially-right");
+                  }
+                }
+                else {
+                  const tile = gameGrid.children[numberOfRowsFilled].children[i];
+                  tile.classList.add("wrong");
+                }
+              }
+              numberOfRowsFilled++;
+              numberOfTilesFilled = 0;
+              guessedWord = "";
         }
     }
 }
