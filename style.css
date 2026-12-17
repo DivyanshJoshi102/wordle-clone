@@ -150,3 +150,84 @@ header button svg {
     height: 30px;
     stroke-width: 1.8;
 }
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: lightgray;
+    width: 90%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+}
+
+.modal-header button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.modal-content p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.example-row {
+    display: flex;
+    gap: 5px;
+    margin: 15px 0;
+}
+
+.example-tile {
+    background-color: pink;
+    width: 40px;
+    height: 40px;
+    border: 2.5px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.green {
+    background: #6aaa64;
+    border-color: #6aaa64;
+    border: 2.5px solid black;
+    color: black;
+}
+
+.yellow {
+    background: #c9b458;
+    border-color: #c9b458;
+    border: 2.5px solid black;
+    color: black;
+}
+
+.red {
+    border: 2.5px solid black;
+    background: #d1434a;
+    border-color: #d1434a;
+    border: 2.5px solid black;
+    color: black;
+}
