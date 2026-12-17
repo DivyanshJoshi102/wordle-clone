@@ -23,6 +23,60 @@
             </button>
         </header>
 
+        <div class="modal-overlay" id="how-to-play-modal">
+            <div class="modal">
+
+                <div class="modal-header">
+                    <h2>HOW TO PLAY</h2>
+                    <button id="close-modal">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <div class="modal-content">
+
+                    <p>Guess the WORDLE in 6 tries.</p>
+
+                    <ul>
+                        <li>Each guess must be a valid 5-letter word.</li>
+                        <li>The color of the tiles will change to show how close your guess was.</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3>Examples</h3>
+
+                    <div class="example-row">
+                        <div class="example-tile green">W</div>
+                        <div class="example-tile">E</div>
+                        <div class="example-tile">A</div>
+                        <div class="example-tile">R</div>
+                        <div class="example-tile">Y</div>
+                    </div>
+                    <p>W is in the word and in the correct spot.</p>
+
+                    <div class="example-row">
+                        <div class="example-tile">P</div>
+                        <div class="example-tile yellow">I</div>
+                        <div class="example-tile">L</div>
+                        <div class="example-tile">L</div>
+                        <div class="example-tile">S</div>
+                    </div>
+                    <p>I is in the word but in the wrong spot.</p>
+
+                    <div class="example-row">
+                        <div class="example-tile">V</div>
+                        <div class="example-tile">A</div>
+                        <div class="example-tile red">G</div>
+                        <div class="example-tile">U</div>
+                        <div class="example-tile">E</div>
+                    </div>
+                    <p>G is not in the word in any spot.</p>
+
+                </div>
+            </div>
+        </div>
+
         <main>
             <section id = "wordle-grid"></section>
 
