@@ -6,13 +6,21 @@
 
         <title>Wordle-Clone</title>
         <link rel = "stylesheet" href="style.css">
+        <script src="https://unpkg.com/lucide@latest"></script>
     </head>
 
     <body>
         <header>
             <h1>Wordle Game</h1>
-            <button>how to play</button>
-            <button>settings</button>
+            <button id="how-to-play-btn">
+                <i data-lucide="circle-help"></i>
+            </button>
+            <button id="settings-btn">
+                <i data-lucide="settings"></i>
+            </button>
+            <button id="share-btn">
+                <i data-lucide="share-2"></i>
+            </button>
         </header>
 
         <main>
@@ -24,6 +32,7 @@
         <footer>
             <p>Checkout <a href="https://github.com/DivyanshJoshi102/wordle-clone" target="_blank">the github repo now!!</a></p>
         </footer>
+        <script src = "word.js"></script>
         <script src = "script.js"></script>
     </body>
 </html>

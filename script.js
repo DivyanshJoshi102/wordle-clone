@@ -1,6 +1,8 @@
+lucide.createIcons();
 const gameGrid = document.getElementById("wordle-grid");
 let guessedWord = "";
-const wordOfTheDay = "APPLE";
+const randomIndex = Math.floor(Math.random() * wordList.length);
+const wordOfTheDay = wordList[randomIndex].toUpperCase();
 const hashSetOfWord = new Set();
 for(let i = 0; i < wordOfTheDay.length; i++){
   hashSetOfWord.add(wordOfTheDay.charAt(i));
@@ -94,7 +96,7 @@ function keyPressed (key) {
     else if(key === "Enter") {
         if(numberOfTilesFilled == 5){
 
-              let counter = 1;
+              let counter = 0;
               for(let i = 0; i < guessedWord.length; i++) {
                 const char =  guessedWord.charAt(i);
 
@@ -103,7 +105,7 @@ function keyPressed (key) {
                     const tile = gameGrid.children[numberOfRowsFilled].children[i];
                     tile.classList.add("right");
                     counter++;
-                    if(counter == 5) {
+                    if(counter === 5) {
                       isRowLocked = true;
                     }
                   }
